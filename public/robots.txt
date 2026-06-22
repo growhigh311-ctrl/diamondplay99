@@ -1,0 +1,7 @@
+# robots.txt for DiamondPlay99
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /drafts/
+
+Sitemap: https://diamondplay99.com/sitemap.xml
