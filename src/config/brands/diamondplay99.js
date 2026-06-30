@@ -5,8 +5,8 @@ export default {
   "theme": "diamondplay99",
   "color": "Cyan + Navy",
   "domain": "diamondplay99.com",
-  "phone": "+91 98765 43214",
-  "whatsapp": "+91 98765 43214",
+  "phone": "+91 7589045547",
+  "whatsapp": "+91 7589045547",
   "telegram": "@DiamondPlay99_Official",
   "tagline": "Shine Bright in the Arena of Gaming",
   "seo": {
