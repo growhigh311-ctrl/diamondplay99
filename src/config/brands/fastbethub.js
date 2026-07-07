@@ -4,7 +4,7 @@ export default {
   "name": "FastBetHub",
   "theme": "fastbethub",
   "color": "Green + Dark Gray",
-  "domain": "fastbethub.com",
+  "domain": "cricketid.website",
   "phone": "+91 98765 43213",
   "whatsapp": "+91 98765 43213",
   "telegram": "@FastBetHub_Official",
@@ -125,7 +125,7 @@ export default {
     {
       "id": "faq-2",
       "question": "What is the starting deposit required for FastBetHub?",
-      "answer": "You can start betting on FastBetHub with an initial deposit of ₹500. We support multiple local payment options for smooth transactions."
+      "answer": "You can start betting on FastBetHub with an initial deposit of â‚¹500. We support multiple local payment options for smooth transactions."
     },
     {
       "id": "faq-3",
