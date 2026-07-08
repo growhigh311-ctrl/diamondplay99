@@ -25,6 +25,9 @@ export default function RootLayout({ children }) {
 
 export const metadata = {
   metadataBase: new URL(`https://${brand.domain}`),
+  verification: {
+    google: "GLSEI9cKe3a7U2y9C7gdoZu5tCrGTfiQ2CzAVZLzaSM",
+  },
   title: {
     default: brand.seo.home.title,
     template: `%s | ${brand.name}`
