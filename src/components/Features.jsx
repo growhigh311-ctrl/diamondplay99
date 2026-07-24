@@ -8,36 +8,22 @@ import { motion } from 'framer-motion';
 export default function Features() {
   const { brand } = useBrand();
 
-  const featureItems = [
+  const featureItems = brand.features?.list?.map((f, idx) => ({
+    title: f.title,
+    desc: f.desc,
+    icon: [
+      <Zap className="w-8 h-8 text-accent" />,
+      <Clock className="w-8 h-8 text-accent" />,
+      <Clock className="w-8 h-8 text-accent" />,
+      <Shield className="w-8 h-8 text-accent" />,
+      <TrendingUp className="w-8 h-8 text-accent" />,
+      <CheckCircle className="w-8 h-8 text-accent" />
+    ][idx % 6]
+  })) || [
     {
       icon: <Zap className="w-8 h-8 text-accent" />,
       title: 'Instant ID Activation',
       desc: `Get your online cricket exchange and gaming ID on ${brand.name} in less than 2 minutes on WhatsApp.`
-    },
-    {
-      icon: <Clock className="w-8 h-8 text-accent" />,
-      title: '15-Min Fast Withdrawals',
-      desc: 'No delays. Withdraw your winnings directly to your bank account or UPI wallet in 10 to 15 minutes.'
-    },
-    {
-      icon: <Clock className="w-8 h-8 text-accent" />, // We can map this to active support
-      title: '24x7 WhatsApp Support',
-      desc: 'Our dedicated customer support agents are online day and night to answer questions and load deposits.'
-    },
-    {
-      icon: <Shield className="w-8 h-8 text-accent" />,
-      title: 'Secure & Private Platform',
-      desc: 'All player registrations, financial databases, and credentials run on 256-bit SSL encrypted nodes.'
-    },
-    {
-      icon: <TrendingUp className="w-8 h-8 text-accent" />,
-      title: 'Live Match Betting',
-      desc: 'Enjoy live interactive back-and-lay odds tracking for Cricket matches, Football leagues, and Tennis.'
-    },
-    {
-      icon: <CheckCircle className="w-8 h-8 text-accent" />,
-      title: '100% Trusted Service',
-      desc: `Join thousands of active Indian punters who trust ${brand.name} for cricket IDs, casinos, and Teen Patti.`
     }
   ];
 
@@ -48,13 +34,13 @@ export default function Features() {
         {/* Title */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <span className="inline-block px-3 py-1 bg-primary/10 border border-primary/20 text-primary rounded-full text-[10px] font-black uppercase tracking-widest mb-3">
-            Why Choose Us
+            {brand.features?.tag || "Why Choose Us"}
           </span>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Premium Features Designed For You
+            {brand.features?.title || "Premium Features Designed For You"}
           </h2>
           <p className="text-sm text-text-muted mt-3">
-            We provide a fast, secure, and highly transparent betting environment on India's top cricket exchange.
+            {brand.features?.subtitle || "We provide a fast, secure, and highly transparent betting environment on India's top cricket exchange."}
           </p>
         </div>
 

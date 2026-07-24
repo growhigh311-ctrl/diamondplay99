@@ -8,7 +8,22 @@ import { motion } from 'framer-motion';
 export default function GamesGrid() {
   const { brand } = useBrand();
 
-  const games = [
+  const games = brand.gamesGrid?.games?.map((g, idx) => ({
+    id: g.id,
+    title: g.title,
+    tagline: g.tagline,
+    desc: g.desc,
+    tag: g.tag,
+    btn: g.btn,
+    icon: [
+      <Trophy className="w-6 h-6 text-accent" />,
+      <Target className="w-6 h-6 text-accent" />,
+      <Activity className="w-6 h-6 text-accent" />,
+      <Eye className="w-6 h-6 text-accent" />,
+      <Calendar className="w-6 h-6 text-accent" />,
+      <HelpCircle className="w-6 h-6 text-accent" />
+    ][idx % 6]
+  })) || [
     {
       id: 'cricket',
       title: 'Cricket Exchange',
@@ -16,46 +31,6 @@ export default function GamesGrid() {
       desc: `Bet on the IPL, Test series, ODI, and international tournaments on India's premier cricket exchange with lay-and-back options.`,
       icon: <Trophy className="w-6 h-6 text-accent" />,
       tag: 'Popular'
-    },
-    {
-      id: 'football',
-      title: 'Football Betting',
-      tagline: 'Global leagues coverage.',
-      desc: 'Predict football scores and outcomes across major tournaments including Premier League, Champions League, and FIFA matches.',
-      icon: <Target className="w-6 h-6 text-accent" />,
-      tag: 'Leagues'
-    },
-    {
-      id: 'tennis',
-      title: 'Tennis Betting',
-      tagline: 'ATP & WTA matches.',
-      desc: 'Get real-time court wagers on major Grand Slams, ATP Tours, and live game-by-game statistics.',
-      icon: <Activity className="w-6 h-6 text-accent" />,
-      tag: 'Live'
-    },
-    {
-      id: 'casino',
-      title: 'Live Casino Rooms',
-      tagline: 'Real human dealers.',
-      desc: 'Play Live Roulette, Baccarat, and Blackjack with full streaming, high limits, and real-time dealer interactions.',
-      icon: <Eye className="w-6 h-6 text-accent" />,
-      tag: 'VIP'
-    },
-    {
-      id: 'teen-patti',
-      title: 'Teen Patti & Card Games',
-      tagline: 'Traditional Indian card rooms.',
-      desc: 'Compete in live Andar Bahar, Teen Patti, and poker lobbies optimized for mobile play with seamless credit transfers.',
-      icon: <Calendar className="w-6 h-6 text-accent" />,
-      tag: 'Hot'
-    },
-    {
-      id: 'slots',
-      title: 'Online Slot Games',
-      tagline: 'High RTP slot reels.',
-      desc: 'Spin hundreds of slot configurations, including classic fruit machines, video reels, and progressive jackpots.',
-      icon: <HelpCircle className="w-6 h-6 text-accent" />,
-      tag: 'Jackpot'
     }
   ];
 
@@ -68,13 +43,13 @@ export default function GamesGrid() {
         {/* Title */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <span className="inline-block px-3 py-1 bg-accent/15 border border-accent/30 text-accent rounded-full text-[10px] font-black uppercase tracking-widest mb-3">
-            Explore Lobby
+            {brand.gamesGrid?.tag || "Explore Lobby"}
           </span>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Comprehensive Sportsbook & Live Casino Lobbies
+            {brand.gamesGrid?.title || "Comprehensive Sportsbook & Live Casino Lobbies"}
           </h2>
           <p className="text-sm text-text-muted mt-3">
-            Register once and gain access to an array of sports wagering exchanges and live card dealer hubs.
+            {brand.gamesGrid?.subtitle || "Register once and gain access to an array of sports wagering exchanges and live card dealer hubs."}
           </p>
         </div>
 
@@ -115,7 +90,7 @@ export default function GamesGrid() {
                 rel="noopener noreferrer"
                 className="w-full text-center block bg-bg hover:bg-slate-900 border border-slate-800 hover:border-slate-700 text-white font-bold py-3 px-5 rounded-xl transition-all duration-200 text-xs uppercase tracking-wider group-hover:bg-primary group-hover:text-white group-hover:border-primary"
               >
-                Get ID to Play
+                {game.btn || "Get ID to Play"}
               </a>
             </motion.div>
           ))}

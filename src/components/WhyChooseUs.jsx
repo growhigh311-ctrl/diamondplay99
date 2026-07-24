@@ -7,26 +7,11 @@ import { Check, Shield, User, Wallet, Award } from 'lucide-react';
 export default function WhyChooseUs() {
   const { brand } = useBrand();
 
-  const steps = [
+  const steps = brand.workflow?.steps || [
     {
       num: '01',
       title: 'Request ID',
       desc: `Send a quick text to our support desk on WhatsApp to register and receive your login details.`
-    },
-    {
-      num: '02',
-      title: 'Make Deposit',
-      desc: 'Load funds securely via BHIM UPI, PhonePe, Paytm, or bank transfer (Minimum ₹500).'
-    },
-    {
-      num: '03',
-      title: 'Start Playing',
-      desc: 'Log in to the exchange portal, track high-liquidity matches, and wager with live odds.'
-    },
-    {
-      num: '04',
-      title: 'Instant Cashout',
-      desc: 'Message us on WhatsApp to withdraw your winning balance directly to your bank in 15 minutes.'
     }
   ];
 
@@ -39,23 +24,23 @@ export default function WhyChooseUs() {
           {/* Left Text Column */}
           <div className="lg:col-span-5 space-y-6">
             <span className="inline-block px-3 py-1 bg-accent/15 border border-accent/30 text-accent rounded-full text-[10px] font-black uppercase tracking-widest">
-              Simple Workflow
+              {brand.workflow?.tag || "Simple Workflow"}
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
-              Get Your Online Cricket ID and Play in Minutes
+              {brand.workflow?.title || "Get Your Online Cricket ID and Play in Minutes"}
             </h2>
             <p className="text-sm text-text-muted leading-relaxed">
-              We have streamlined the entire registration and transaction process on {brand.name}. No complex validation forms, no long processing delays.
+              {brand.workflow?.subtitle || `We have streamlined the entire registration and transaction process on ${brand.name}. No complex validation forms, no long processing delays.`}
             </p>
 
             {/* List checklist */}
             <div className="space-y-3 pt-2">
-              {[
+              {(brand.workflow?.checklist || [
                 'Instant account activation in 2 minutes',
                 'Multiple Indian payment gateways supported',
                 'Guaranteed 15-minute cashouts 24/7',
                 'End-to-end user detail encryption'
-              ].map((text, idx) => (
+              ]).map((text, idx) => (
                 <div key={idx} className="flex items-center gap-3">
                   <span className="flex items-center justify-center w-5 h-5 rounded-full bg-primary/20 text-primary">
                     <Check className="w-3.5 h-3.5" />

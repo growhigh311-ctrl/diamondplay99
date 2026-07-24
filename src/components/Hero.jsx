@@ -8,6 +8,7 @@ import { motion } from 'framer-motion';
 export default function Hero() {
   const { brand } = useBrand();
   const seoHome = brand.seo.home;
+  const hero = brand.hero || {};
 
   const waUrl = `https://wa.me/${brand.whatsapp.replace(/\+/g, '').replace(/\s/g, '')}?text=Hello%20${brand.name},%20I%20want%20to%20get%20my%20Online%20Cricket%20ID%20instantly.`;
 
@@ -32,7 +33,7 @@ export default function Hero() {
             >
               <Zap className="w-3.5 h-3.5 text-accent animate-pulse" />
               <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-text-muted">
-                India's #1 Instant Book ID Platform
+                {hero.promoTag || "India's #1 Instant Book ID Platform"}
               </span>
             </motion.div>
 
@@ -53,7 +54,7 @@ export default function Hero() {
               transition={{ duration: 0.5, delay: 0.2 }}
               className="text-base sm:text-lg md:text-xl font-medium text-text-muted max-w-2xl"
             >
-              {seoHome.h3}. Register now to receive a 10% welcome bonus on deposits and withdraw in under 15 minutes.
+              {hero.subtitle || `${seoHome.h3}. Register now to receive a 10% welcome bonus on deposits and withdraw in under 15 minutes.`}
             </motion.p>
 
             {/* Trust Highlights */}
@@ -65,11 +66,11 @@ export default function Hero() {
             >
               <div className="flex items-center gap-1.5 text-xs text-white bg-slate-900/50 py-1.5 px-3 rounded-lg border border-slate-800">
                 <span className="w-2 h-2 rounded-full bg-green-500 animate-ping"></span>
-                <span>Active Traders Online</span>
+                <span>{hero.stats?.[0] || "Active Traders Online"}</span>
               </div>
               <div className="flex items-center gap-1.5 text-xs text-white bg-slate-900/50 py-1.5 px-3 rounded-lg border border-slate-800">
                 <ShieldCheck className="w-4 h-4 text-accent" />
-                <span>100% Secure Payouts</span>
+                <span>{hero.stats?.[1] || "100% Secure Payouts"}</span>
               </div>
             </motion.div>
 
@@ -87,7 +88,7 @@ export default function Hero() {
                 className="w-full sm:w-auto flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba56] text-white font-extrabold py-4 px-8 rounded-2xl shadow-xl transition-all duration-200 active:scale-95 text-sm uppercase tracking-wider"
               >
                 <MessageSquare className="w-5 h-5 fill-white stroke-none" />
-                <span>Get ID on WhatsApp</span>
+                <span>{hero.buttons?.primary || "Get ID on WhatsApp"}</span>
               </a>
 
               <a
@@ -96,7 +97,7 @@ export default function Hero() {
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto flex items-center justify-center gap-2 bg-primary hover:bg-primary-hover text-white font-extrabold py-4 px-8 rounded-2xl shadow-xl transition-all duration-200 active:scale-95 text-sm uppercase tracking-wider border border-primary-light/10"
               >
-                <span>Join Telegram Book</span>
+                <span>{hero.buttons?.secondary || "Join Telegram Book"}</span>
               </a>
             </motion.div>
           </div>
@@ -113,33 +114,32 @@ export default function Hero() {
               
               {/* Badge */}
               <span className="absolute top-4 right-4 z-20 px-3 py-1 bg-accent text-text-inverse text-[9px] font-black uppercase rounded-md tracking-wider">
-                Instant Win
+                {hero.liveMatches?.tag || "Instant Win"}
               </span>
 
               {/* Mockup Interface info */}
               <div className="relative z-20 space-y-6">
-                <h4 className="text-lg font-black uppercase text-accent tracking-wider">Live Cricket Book</h4>
+                <h4 className="text-lg font-black uppercase text-accent tracking-wider">{hero.liveMatches?.title || "Live Cricket Book"}</h4>
                 <div className="space-y-3.5">
-                  {/* Match Row */}
-                  <div className="p-3.5 rounded-2xl bg-bg border border-slate-800 flex items-center justify-between text-xs">
-                    <span className="font-bold">India vs Pakistan</span>
-                    <span className="px-2 py-0.5 bg-red-500/20 text-red-400 font-extrabold rounded-md animate-pulse">LIVE</span>
-                  </div>
-                  {/* Match Row */}
-                  <div className="p-3.5 rounded-2xl bg-bg border border-slate-800 flex items-center justify-between text-xs">
-                    <span className="font-bold">England vs Australia</span>
-                    <span className="text-text-muted">Today 18:30</span>
-                  </div>
-                  {/* Match Row */}
-                  <div className="p-3.5 rounded-2xl bg-bg border border-slate-800 flex items-center justify-between text-xs">
-                    <span className="font-bold">Mumbai vs Chennai</span>
-                    <span className="text-text-muted">IPL T20</span>
-                  </div>
+                  {(hero.liveMatches?.matches || [
+                    { teams: "India vs Pakistan", status: "LIVE", isLive: true },
+                    { teams: "England vs Australia", status: "Today 18:30", isLive: false },
+                    { teams: "Mumbai vs Chennai", status: "IPL T20", isLive: false }
+                  ]).map((match, idx) => (
+                    <div key={idx} className="p-3.5 rounded-2xl bg-bg border border-slate-800 flex items-center justify-between text-xs">
+                      <span className="font-bold">{match.teams}</span>
+                      {match.isLive ? (
+                        <span className="px-2 py-0.5 bg-red-500/20 text-red-400 font-extrabold rounded-md animate-pulse">{match.status}</span>
+                      ) : (
+                        <span className="text-text-muted">{match.status}</span>
+                      )}
+                    </div>
+                  ))}
                 </div>
 
                 <div className="pt-2 flex items-center justify-between border-t border-slate-800 text-xs">
-                  <span className="text-text-muted">Minimum Deposit: <strong>₹500</strong></span>
-                  <span className="text-text-muted">Withdrawal time: <strong>15 Min</strong></span>
+                  <span className="text-text-muted">Minimum Deposit: <strong>{hero.liveMatches?.info?.deposit || "₹500"}</strong></span>
+                  <span className="text-text-muted">Withdrawal time: <strong>{hero.liveMatches?.info?.withdraw || "15 Min"}</strong></span>
                 </div>
               </div>
             </motion.div>
